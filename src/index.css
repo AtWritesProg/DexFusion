@@ -1,0 +1,183 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* DeFi Aggregator Design System - Modern dark theme with glassmorphism effects
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Base colors - Dark theme optimized for DeFi */
+    --background: 222 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    /* Card system with glassmorphism */
+    --card: 225 25% 8%;
+    --card-foreground: 210 40% 98%;
+    --card-hover: 225 25% 10%;
+
+    /* Glass card variant */
+    --glass: 225 25% 8% / 0.6;
+    --glass-border: 210 40% 98% / 0.1;
+
+    /* Popover */
+    --popover: 225 25% 8%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Primary - DeFi purple theme */
+    --primary: 260 100% 70%;
+    --primary-foreground: 210 40% 98%;
+    --primary-muted: 260 100% 70% / 0.1;
+
+    /* Secondary - Deep blue */
+    --secondary: 220 50% 20%;
+    --secondary-foreground: 210 40% 98%;
+
+    /* Muted colors */
+    --muted: 220 30% 15%;
+    --muted-foreground: 210 20% 65%;
+
+    /* Accent - Cyan for highlights */
+    --accent: 195 100% 60%;
+    --accent-foreground: 210 40% 8%;
+
+    /* Status colors */
+    --success: 145 70% 45%;
+    --success-foreground: 210 40% 98%;
+    --warning: 45 100% 60%;
+    --warning-foreground: 210 40% 8%;
+    --destructive: 0 85% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    /* Input and borders */
+    --border: 220 30% 18%;
+    --input: 220 30% 15%;
+    --ring: 260 100% 70%;
+
+    /* Radius */
+    --radius: 0.75rem;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(260 100% 70%), hsl(280 100% 65%));
+    --gradient-secondary: linear-gradient(135deg, hsl(220 50% 20%), hsl(240 50% 25%));
+    --gradient-accent: linear-gradient(135deg, hsl(195 100% 60%), hsl(210 100% 65%));
+    --gradient-glass: linear-gradient(135deg, hsl(225 25% 8% / 0.6), hsl(225 25% 12% / 0.4));
+
+    /* Shadows */
+    --shadow-glow: 0 0 40px hsl(260 100% 70% / 0.3);
+    --shadow-card: 0 10px 30px -5px hsl(222 84% 4.9% / 0.3);
+    --shadow-elevation: 0 20px 40px -10px hsl(222 84% 4.9% / 0.4);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background: linear-gradient(135deg, hsl(222 84% 4.9%), hsl(225 25% 8%));
+    background-attachment: fixed;
+  }
+
+  /* Glassmorphism utility classes */
+  .glass-card {
+    background: hsl(var(--glass));
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--glass-border));
+  }
+
+  .glass-button {
+    background: hsl(var(--glass));
+    backdrop-filter: blur(8px);
+    border: 1px solid hsl(var(--glass-border));
+    transition: var(--transition-smooth);
+  }
+
+  .glass-button:hover {
+    background: hsl(var(--card-hover));
+    border-color: hsl(var(--primary) / 0.3);
+  }
+
+  /* Glow effects */
+  .glow-primary {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .glow-hover:hover {
+    box-shadow: var(--shadow-glow);
+    transition: var(--transition-smooth);
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary));
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--accent));
+  }
+}
+
+@layer components {
+  /* Animation keyframes */
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 20px hsl(var(--primary) / 0.3);
+    }
+    50% {
+      box-shadow: 0 0 40px hsl(var(--primary) / 0.6);
+    }
+  }
+
+  @keyframes slide-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .animate-slide-in-up {
+    animation: slide-in-up 0.6s ease-out forwards;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+}

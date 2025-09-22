@@ -1,0 +1,92 @@
+{
+  "abi": [
+    {
+      "type": "constructor",
+      "inputs": [
+        {
+          "name": "_feeRecipient",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "executeSwap",
+      "inputs": [
+        {
+          "name": "params",
+          "type": "tuple",
+          "internalType": "struct DexFusionAggregator.SwapParams",
+          "components": [
+            { "name": "tokenIn", "type": "address", "internalType": "address" },
+            { "name": "tokenOut", "type": "address", "internalType": "address" },
+            { "name": "amountIn", "type": "uint256", "internalType": "uint256" },
+            { "name": "amountOutMin", "type": "uint256", "internalType": "uint256" },
+            { "name": "dexRouter", "type": "address", "internalType": "address" },
+            { "name": "swapData", "type": "bytes", "internalType": "bytes" },
+            { "name": "deadline", "type": "uint256", "internalType": "uint256" },
+            { "name": "poolFee", "type": "uint24", "internalType": "uint24" }
+          ]
+        }
+      ],
+      "outputs": [
+        { "name": "amountOut", "type": "uint256", "internalType": "uint256" }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "findBestRoute",
+      "inputs": [
+        { "name": "tokenIn", "type": "address", "internalType": "address" },
+        { "name": "tokenOut", "type": "address", "internalType": "address" },
+        { "name": "amountIn", "type": "uint256", "internalType": "uint256" }
+      ],
+      "outputs": [
+        { "name": "bestDex", "type": "address", "internalType": "address" },
+        { "name": "bestAmountOut", "type": "uint256", "internalType": "uint256" }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "getAllQuotes",
+      "inputs": [
+        { "name": "tokenIn", "type": "address", "internalType": "address" },
+        { "name": "tokenOut", "type": "address", "internalType": "address" },
+        { "name": "amountIn", "type": "uint256", "internalType": "uint256" }
+      ],
+      "outputs": [
+        {
+          "name": "quotes",
+          "type": "tuple[]",
+          "internalType": "struct DexFusionAggregator.RouteQuote[]",
+          "components": [
+            { "name": "dexRouter", "type": "address", "internalType": "address" },
+            { "name": "amountOut", "type": "uint256", "internalType": "uint256" },
+            { "name": "gasEstimate", "type": "uint256", "internalType": "uint256" },
+            { "name": "fee", "type": "uint256", "internalType": "uint256" },
+            { "name": "dexName", "type": "string", "internalType": "string" }
+          ]
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "event",
+      "name": "SwapExecuted",
+      "inputs": [
+        { "name": "user", "type": "address", "indexed": true, "internalType": "address" },
+        { "name": "tokenIn", "type": "address", "indexed": true, "internalType": "address" },
+        { "name": "tokenOut", "type": "address", "indexed": true, "internalType": "address" },
+        { "name": "amountIn", "type": "uint256", "indexed": false, "internalType": "uint256" },
+        { "name": "amountOut", "type": "uint256", "indexed": false, "internalType": "uint256" },
+        { "name": "dex", "type": "address", "indexed": false, "internalType": "address" },
+        { "name": "fee", "type": "uint256", "indexed": false, "internalType": "uint256" }
+      ],
+      "anonymous": false
+    }
+  ]
+}
